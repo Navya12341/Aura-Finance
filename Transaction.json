@@ -1,0 +1,62 @@
+{
+  "name": "Transaction",
+  "type": "object",
+  "properties": {
+    "account_id": {
+      "type": "string",
+      "description": "Associated account ID"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Transaction amount"
+    },
+    "description": {
+      "type": "string",
+      "description": "Transaction description"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "housing",
+        "transportation",
+        "food",
+        "utilities",
+        "entertainment",
+        "healthcare",
+        "shopping",
+        "investments",
+        "savings",
+        "income",
+        "other"
+      ],
+      "description": "Transaction category"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "income",
+        "expense",
+        "transfer"
+      ],
+      "description": "Transaction type"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Transaction date"
+    },
+    "is_recurring": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether transaction repeats"
+    }
+  },
+  "required": [
+    "account_id",
+    "amount",
+    "description",
+    "category",
+    "type",
+    "date"
+  ]
+}

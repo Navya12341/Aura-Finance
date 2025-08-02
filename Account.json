@@ -1,0 +1,62 @@
+{
+  "name": "Account",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Account name (e.g., HDFC Savings, ICICI 401k)"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "checking",
+        "savings",
+        "investment",
+        "retirement",
+        "credit_card",
+        "loan",
+        "mortgage",
+        "property",
+        "crypto",
+        "other"
+      ],
+      "description": "Type of account"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "asset",
+        "liability"
+      ],
+      "description": "Whether this account increases or decreases net worth"
+    },
+    "current_balance": {
+      "type": "number",
+      "description": "Current account balance or value"
+    },
+    "institution": {
+      "type": "string",
+      "description": "Bank or financial institution name"
+    },
+    "currency": {
+      "type": "string",
+      "default": "INR",
+      "description": "Account currency"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to include in calculations"
+    },
+    "color": {
+      "type": "string",
+      "description": "Hex color for visual representation"
+    }
+  },
+  "required": [
+    "name",
+    "type",
+    "category",
+    "current_balance"
+  ]
+}

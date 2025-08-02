@@ -1,0 +1,74 @@
+{
+  "name": "Goal",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Goal name (e.g., Emergency Fund, Retirement)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed goal description"
+    },
+    "target_amount": {
+      "type": "number",
+      "description": "Target dollar amount"
+    },
+    "current_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Current progress amount"
+    },
+    "target_date": {
+      "type": "string",
+      "format": "date",
+      "description": "When to achieve this goal"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "emergency_fund",
+        "retirement",
+        "house_downpayment",
+        "vacation",
+        "debt_payoff",
+        "investment",
+        "education",
+        "other"
+      ],
+      "description": "Type of financial goal"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "default": "medium",
+      "description": "Goal importance level"
+    },
+    "linked_account_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Accounts contributing to this goal"
+    },
+    "monthly_contribution": {
+      "type": "number",
+      "description": "Planned monthly contribution"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether goal is currently being pursued"
+    }
+  },
+  "required": [
+    "title",
+    "target_amount",
+    "target_date",
+    "category"
+  ]
+}

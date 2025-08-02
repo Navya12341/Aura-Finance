@@ -1,0 +1,59 @@
+{
+  "name": "Investment",
+  "type": "object",
+  "properties": {
+    "symbol": {
+      "type": "string",
+      "description": "Stock symbol or investment identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Full investment name"
+    },
+    "shares": {
+      "type": "number",
+      "description": "Number of shares owned"
+    },
+    "purchase_price": {
+      "type": "number",
+      "description": "Average purchase price per share"
+    },
+    "current_price": {
+      "type": "number",
+      "description": "Current market price per share"
+    },
+    "account_id": {
+      "type": "string",
+      "description": "Associated account ID"
+    },
+    "investment_type": {
+      "type": "string",
+      "enum": [
+        "stock",
+        "etf",
+        "mutual_fund",
+        "bond",
+        "crypto",
+        "reit",
+        "other"
+      ],
+      "description": "Type of investment"
+    },
+    "sector": {
+      "type": "string",
+      "description": "Investment sector (Tech, Healthcare, etc.)"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When price was last updated"
+    }
+  },
+  "required": [
+    "symbol",
+    "name",
+    "shares",
+    "purchase_price",
+    "current_price"
+  ]
+}

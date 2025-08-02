@@ -1,0 +1,51 @@
+{
+  "name": "Budget",
+  "type": "object",
+  "properties": {
+    "month": {
+      "type": "string",
+      "format": "date",
+      "description": "Budget month (YYYY-MM-01)"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "housing",
+        "transportation",
+        "food",
+        "utilities",
+        "entertainment",
+        "healthcare",
+        "shopping",
+        "investments",
+        "savings",
+        "debt_payment",
+        "other"
+      ],
+      "description": "Budget category"
+    },
+    "budgeted_amount": {
+      "type": "number",
+      "description": "Planned spending amount"
+    },
+    "actual_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Actual amount spent"
+    },
+    "is_investment_goal": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this connects to investment goals"
+    },
+    "target_account_id": {
+      "type": "string",
+      "description": "Account to contribute savings to"
+    }
+  },
+  "required": [
+    "month",
+    "category",
+    "budgeted_amount"
+  ]
+}
